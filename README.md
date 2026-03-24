@@ -1,70 +1,241 @@
-# Getting Started with Create React App
+# 🎓 Smart Helmet Safety Monitoring System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A real-time  worker safety monitoring system with temperature, air quality, and vibration sensors.
 
-## Available Scripts
+## 🖼️ Dashboard Features
 
-In the project directory, you can run:
+- **Real-Time Monitoring** - Live sensor data with auto-refresh
+- **Temperature Tracking** - Thermal monitoring with status indicators
+- **Air Quality Index** - Environmental air quality monitoring
+- **Vibration Detection** - Impact and movement detection
+- **Alert System** - Critical notifications and warnings
+- **Data Logging** - Historical data tracking and export
+- **System Controls** - START/STOP/RESET functionality
+- **Responsive UI** - Works on desktop, tablet, and mobile
 
-### `npm start`
+## 🏗️ Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+helmet/
+├── backend/
+│   ├── server.py              # Flask REST API
+│   ├── requirements.txt       # Python dependencies
+│   └── .env.example          # Configuration template
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.js           # Main React component
+│   │   ├── App.css          # Dashboard styles
+│   │   ├── index.js
+│   │   └── setupTests.js
+│   ├── public/
+│   ├── package.json         # NPM dependencies
+│   └── README.md
+│
+├── run_all.bat              # Quick launcher (Windows)
+├── run_all.ps1              # Quick launcher (PowerShell)
+├── QUICK_START.md           # Quick reference guide
+├── SETUP_GUIDE.md           # Detailed setup instructions
+└── README.md                # This file
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🚀 Quick Start
 
-### `npm test`
+### Fastest Method (One Click)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Windows Batch:**
+```bash
+run_all.bat
+```
 
-### `npm run build`
+**PowerShell:**
+```powershell
+.\run_all.ps1
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Manual Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. **Create Virtual Environment:**
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. **Install Backend:**
+```powershell
+cd backend
+pip install -r requirements.txt
+python server.py
+```
 
-### `npm run eject`
+3. **Install & Run Frontend (New Terminal):**
+```powershell
+cd frontend
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. **Open Dashboard:**
+```
+http://localhost:3000
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🔌 Technology Stack
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Backend
+- **Python 3.x** - Programming language
+- **Flask 2.3.2** - Web framework
+- **Flask-CORS 4.0.0** - Cross-origin requests
+- **pyserial 3.5** - Serial communication
+- **python-dotenv 1.0.0** - Environment configuration
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Frontend
+- **React 18** - UI library
+- **CSS3** - Styling with gradients and animations
+- **Fetch API** - Async HTTP requests
+- **ES6+ JavaScript** - Modern JavaScript
 
-## Learn More
+## 📡 API Endpoints
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Health & Status
+- `GET /api/health` - Backend health check
+- `GET /api/status` - System status
+- `GET /api/dashboard` - All dashboard data
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Sensor Data
+- `GET /api/sensors` - Current readings
+- `GET /api/real-time-data` - Historical log
+- `GET /api/alerts` - Active alerts
 
-### Code Splitting
+### System Control
+- `POST /api/control/start` - Start monitoring
+- `POST /api/control/stop` - Stop monitoring
+- `POST /api/control/reset` - Reset system
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📊 Dashboard Components
 
-### Analyzing the Bundle Size
+| Component | Purpose |
+|-----------|---------|
+| Device Connection | Serial port status indicator |
+| Temperature Sensor | Real-time temperature with gauge |
+| Air Quality | AQI measurement and status |
+| Vibration Sensor | Impact detection and level |
+| Alerts Panel | Critical notifications |
+| Real-Time Data Table | Historical sensor log |
+| System Control | START/STOP/RESET buttons |
+| Sensor Status | Individual sensor health |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🧪 Testing the System
 
-### Making a Progressive Web App
+### Test Backend
+```bash
+curl http://localhost:5000/api/health
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Test Dashboard Connection
+```bash
+curl http://localhost:5000/api/dashboard
+```
 
-### Advanced Configuration
+### Start Monitoring
+```bash
+curl -X POST http://localhost:5000/api/control/start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## ⚙️ Configuration
 
-### Deployment
+### Backend (.env)
+```env
+FLASK_ENV=development
+FLASK_DEBUG=True
+SERIAL_PORT=COM3
+SERIAL_BAUD=9600
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Frontend (App.js)
+```javascript
+const API_BASE_URL = 'http://localhost:5000/api';
+```
 
-### `npm run build` fails to minify
+## 📝 Features Implemented
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+✅ Flask REST API with 8 endpoints
+✅ Real-time sensor data streaming
+✅ React dashboard with auto-refresh
+✅ Complete responsive UI design
+✅ System control buttons (START/STOP/RESET)
+✅ Real-time data logging
+✅ Alert notifications
+✅ Error handling and loading states
+✅ Demo mode (when hardware not connected)
+✅ CORS enabled for frontend-backend communication
+✅ Virtual environment setup
+✅ One-click launcher scripts
+
+## 🎨 Dashboard Theme
+
+- **Primary Colors**: Cyan (#00d4ff), Gold (#ffc800), Green (#00ff00)
+- **Background**: Dark blue gradient
+- **Design**: Futuristic, professional tech dashboard
+- **Animations**: Smooth transitions, glowing effects
+- **Responsive**: Mobile-first design
+
+## 🔧 Development & Deployment
+
+### Development Mode
+```powershell
+python server.py  # Backend with debug enabled
+npm start         # Frontend with hot reload
+```
+
+### Production Build (Frontend)
+```powershell
+npm run build
+```
+
+## 📤 Data Export
+
+Click "DOWNLOAD LOG" button to export:
+- Real-time sensor readings
+- Timestamps
+- System status
+- Alert history
+
+## ⚠️ Known Limitations
+
+- Serial device (COM3) is optional - runs in demo mode if not connected
+- Max 10 entries in real-time data table (for performance)
+- CORS enabled for localhost only
+- Data is not persisted (in-memory only)
+
+## 🐛 Troubleshooting
+
+See [SETUP_GUIDE.md](SETUP_GUIDE.md) for detailed troubleshooting.
+
+## 📞 Support
+
+For help:
+1. Check [QUICK_START.md](QUICK_START.md)
+2. Review [SETUP_GUIDE.md](SETUP_GUIDE.md)
+3. Check browser console (F12) for frontend errors
+4. Check terminal output for backend errors
+
+## 📄 License
+
+This project is for educational purposes.
+
+## 👨‍💻 Authors
+
+Created for Smart Helmet Safety Monitoring System project.
+
+---
+
+## 🎯 Getting Started NOW
+
+1. **Run:** `run_all.bat` (or `run_all.ps1`)
+2. **Wait:** Both servers start automatically
+3. **Open:** http://localhost:3000
+4. **Click:** START button
+5. **Monitor:** Real-time sensor data!
+
+**Happy Monitoring! 🚀⛑️**

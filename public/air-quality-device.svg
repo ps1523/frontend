@@ -1,0 +1,44 @@
+<svg width="250" height="280" viewBox="0 0 250 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="airGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ddff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+    </linearGradient>
+    <filter id="airGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Device Body -->
+  <rect x="25" y="20" width="200" height="200" rx="15" fill="url(#airGradient)" opacity="0.2" stroke="#00ccff" stroke-width="3" filter="url(#airGlow)"/>
+  
+  <!-- Device Screen -->
+  <rect x="40" y="40" width="170" height="100" rx="8" fill="#0a0e27" stroke="#00ccff" stroke-width="2"/>
+  
+  <!-- Screen Display Background -->
+  <rect x="45" y="45" width="160" height="90" fill="rgba(0, 204, 255, 0.05)"/>
+  
+  <!-- AQI Display -->
+  <text x="125" y="80" font-family="monospace" font-size="36" font-weight="bold" text-anchor="middle" fill="#00ccff">45</text>
+  <text x="125" y="105" font-family="Arial" font-size="12" text-anchor="middle" fill="#00ddff">AIR QUALITY</text>
+  
+  <!-- LED Indicator -->
+  <circle cx="210" cy="150" r="8" fill="#00ff88" stroke="#00ff88" stroke-width="2" filter="url(#airGlow)"/>
+  <text x="210" y="175" font-family="Arial" font-size="10" text-anchor="middle" fill="#00ff88">ACTIVE</text>
+  
+  <!-- Button -->
+  <rect x="90" y="160" width="70" height="30" rx="5" fill="#00ccff" opacity="0.3" stroke="#00ccff" stroke-width="2"/>
+  <text x="125" y="180" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle" fill="#00ccff">START</text>
+  
+  <!-- Status Bar -->
+  <rect x="40" y="200" width="170" height="8" rx="4" fill="rgba(0, 0, 0, 0.3)" stroke="#00ccff" stroke-width="1"/>
+  <rect x="40" y="200" width="45" height="8" rx="4" fill="#00ccff"/>
+  
+  <!-- Device Name -->
+  <text x="125" y="235" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#00ccff">AIR QUALITY SENSOR</text>
+  <text x="125" y="255" font-family="Arial" font-size="11" text-anchor="middle" fill="#00ddff">Model: MQ-135</text>
+</svg>
